@@ -22,14 +22,12 @@ struct DetailsDialog: View {
     var body: some View {
         ZStack {
 
-            // Background overlay
             Color.black.opacity(0.4)
                 .ignoresSafeArea()
                 .onTapGesture { onCancel() }
 
             VStack(spacing: 16) {
 
-                // Close button
                 HStack {
                     Spacer()
                     Button(action: onCancel) {
@@ -39,7 +37,6 @@ struct DetailsDialog: View {
                     }
                 }
 
-                // Product image + title + description
                 HStack(spacing: 16) {
                     AsyncImage(url: URL(string: product.assets?.first?.url ?? "")) { img in
                         img.resizable()
@@ -65,7 +62,6 @@ struct DetailsDialog: View {
 
                 Divider()
 
-                // Color + Quantity
                 HStack {
                     DropDownMenu(
                         colors: product.colors ?? [],
@@ -98,13 +94,11 @@ struct DetailsDialog: View {
                     .padding(.trailing)
                 }
 
-                // Size Section
                 SizeSection(
                     sizes: product.sizes ?? [],
                     selectedSize: $selectedSize
                 )
 
-                // Action buttons
                 HStack(spacing: 12) {
 
                     Button {
@@ -122,7 +116,6 @@ struct DetailsDialog: View {
 
                             await vm.addToCart(req: req)
                             
-                            // Trigger local toast state
                             await MainActor.run {
                                 showToast = true
                             }
@@ -171,8 +164,7 @@ struct DetailsDialog: View {
         .onChange(of: vm.showSuccessToast) { newValue in
             if newValue {
                 showToast = true
-                vm.showSuccessToast = false // Reset VM state
-            }
+                vm.showSuccessToast = false             }
         }
     }
 }
